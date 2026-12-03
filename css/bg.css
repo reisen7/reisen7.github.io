@@ -1,10 +1,22 @@
+/* 浅色模式：海盐·初音薄荷（冰透清爽 + 极淡弥散光晕） */
 #web_bg {
-    /* 背景图像的地址（url括号里）  */
-    /* background-image: url("https://sigtuna.oss-cn-beijing.aliyuncs.com/backgrd_compressed.png"); */
-    background-image: linear-gradient(to top, #a8edea 0%, #fed6e3 100%);
-        
-    background-repeat: no-repeat;
-    /* 确保渐变背景覆盖整个页面 */
-    background-size: cover;
-  }
-  
+  background-color: #ecfeff;
+  background-image:
+    radial-gradient(circle at 14% 18%, rgba(165, 243, 252, 0.55) 0%, rgba(165, 243, 252, 0) 48%),
+    radial-gradient(circle at 86% 82%, rgba(221, 214, 254, 0.48) 0%, rgba(221, 214, 254, 0) 50%),
+    linear-gradient(150deg, #e6fcfb 0%, #e0f5fe 42%, #eff6ff 74%, #f3f0ff 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  transition: background-image 0.4s ease;
+}
+
+/* 夜间模式：深邃星海蓝过渡到微青底色，让星空更有纵深感 */
+[data-theme="dark"] #web_bg {
+  background-color: #0c1428;
+  background-image: linear-gradient(180deg, #0c1428 0%, #16233b 58%, #122c36 100%);
+}
+
+[data-theme="dark"] #web_bg::before {
+  background-color: rgba(6, 10, 20, 0.22) !important;
+}

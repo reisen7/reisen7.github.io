@@ -15,7 +15,10 @@
         }
         for (const k in map) {
           if (r[k] == null) continue
-          document.querySelectorAll('#' + map[k]).forEach(e => { e.innerText = r[k] })
+          // 只展示合法统计数字，过滤本地调试或服务端错误提示
+          const val = String(r[k]).trim()
+          if (!/^\d+$/.test(val)) continue
+          document.querySelectorAll('#' + map[k]).forEach(e => { e.innerText = val })
         }
       })
       .catch(() => {})

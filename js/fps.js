@@ -1,30 +1,29 @@
-$("body").before('<div class="fps wow animate__slideInRight"></div>');
-var showFPS = (function () {
-    appendFps = function (fps) {
-        $(".fps").html(fps + " FPS");
-    };
-    var requestAnimationFrame =
-        window.requestAnimationFrame ||
-        window.webkitRequestAnimationFrame ||
-        window.mozRequestAnimationFrame ||
-        window.oRequestAnimationFrame ||
-        window.msRequestAnimationFrame ||
-        function (callback) {
-            window.setTimeout(callback, 1000 / 60);
-        };
-    var e, pe, pid, fps, last, offset, step, appendFps;
-    appendFps(0);
-    fps = 0;
-    last = Date.now();
-    step = function () {
-        offset = Date.now() - last;
-        fps += 1;
-        if (offset >= 1000) {
-            last += offset;
-            appendFps(fps);
-            fps = 0;
-        }
-        requestAnimationFrame(step);
-    };
-    step();
+(function () {
+  var el = document.querySelector('.fps');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'fps';
+    el.textContent = '-- FPS';
+    document.body.appendChild(el);
+  }
+
+  var raf = window.requestAnimationFrame ||
+    window.webkitRequestAnimationFrame ||
+    window.mozRequestAnimationFrame ||
+    function (cb) { return window.setTimeout(cb, 1000 / 60); };
+
+  var frames = 0;
+  var last = performance.now();
+
+  function step(now) {
+    frames += 1;
+    var offset = now - last;
+    if (offset >= 1000) {
+      el.textContent = Math.round((frames * 1000) / offset) + ' FPS';
+      frames = 0;
+      last = now;
+    }
+    raf(step);
+  }
+  raf(step);
 })();

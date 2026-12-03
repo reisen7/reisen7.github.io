@@ -1,19 +1,28 @@
 .fps {
-    border-radius: 5px;
-    padding-top: 10px;
-    background-color: var(--btn-bg);
-    color: var(--btn-color);
-    text-align: center;
-    font-size: 16px;
-    font-family: ZZAW;
-    opacity: 0.8;
-    overflow: hidden;
-    z-index: 9999;
-    position: fixed;
-    text-align: center;
-    width: 85px;
-    height: 35px;
-    right: 10px;
-    bottom: 15px;
-    --animate-duration: 520ms;
+  position: fixed;
+  right: 12px;
+  bottom: 14px;
+  z-index: 9999;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  color: #2c3a4b;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(31, 38, 135, 0.08);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+[data-theme="dark"] .fps {
+  color: #c9f2ee;
+  background: rgba(22, 26, 36, 0.72);
+  border: 1px solid rgba(57, 197, 187, 0.28);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
