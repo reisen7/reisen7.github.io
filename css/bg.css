@@ -1,22 +1,79 @@
-/* 浅色模式：海盐·初音薄荷（冰透清爽 + 极淡弥散光晕） */
+/* ============================================================
+   浅色模式：海盐薄荷晨曦 + 薄纱铃仙
+   夜景原图上覆盖薄荷白柔光纱（透明度纵向微调），
+   铃仙如晨雾剪影若隐若现；薄纱色调与薄荷渐变一致，
+   图片加载完成前先渲染底部渐变兜底，无白屏。
+   ============================================================ */
 #web_bg {
   background-color: #ecfeff;
   background-image:
+    linear-gradient(180deg,
+      rgba(240, 253, 252, 0.52) 0%,
+      rgba(240, 252, 253, 0.36) 20%,
+      rgba(240, 252, 253, 0.32) 45%,
+      rgba(238, 250, 252, 0.44) 100%),
+    url("https://img.reisen7.icu/bg/reisen-night-1920.webp"),
     radial-gradient(circle at 14% 18%, rgba(165, 243, 252, 0.55) 0%, rgba(165, 243, 252, 0) 48%),
     radial-gradient(circle at 86% 82%, rgba(221, 214, 254, 0.48) 0%, rgba(221, 214, 254, 0) 50%),
     linear-gradient(150deg, #e6fcfb 0%, #e0f5fe 42%, #eff6ff 74%, #f3f0ff 100%);
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: cover, cover, cover, cover, cover;
+  background-position: center center, 58% 28%, center center, center center, center center;
   background-attachment: fixed;
   transition: background-image 0.4s ease;
 }
 
-/* 夜间模式：深邃星海蓝过渡到微青底色，让星空更有纵深感 */
+/* 移动端：换用 1080w 小图 (69KB) */
+@media screen and (max-width: 768px) {
+  #web_bg {
+    background-image:
+      linear-gradient(180deg,
+        rgba(240, 253, 252, 0.52) 0%,
+      rgba(240, 252, 253, 0.36) 20%,
+      rgba(240, 252, 253, 0.32) 45%,
+        rgba(238, 250, 252, 0.44) 100%),
+      url("https://img.reisen7.icu/bg/reisen-night-1080.webp"),
+      radial-gradient(circle at 14% 18%, rgba(165, 243, 252, 0.55) 0%, rgba(165, 243, 252, 0) 48%),
+      radial-gradient(circle at 86% 82%, rgba(221, 214, 254, 0.48) 0%, rgba(221, 214, 254, 0) 50%),
+      linear-gradient(150deg, #e6fcfb 0%, #e0f5fe 42%, #eff6ff 74%, #f3f0ff 100%);
+    background-position: center center, 60% 22%, center center, center center, center center;
+  }
+}
+
+/* ============================================================
+   夜间模式：铃仙月夜（高清呈现）
+   柔光罩上浅下深：顶部留月亮与银河细节，
+   中下段加深保证卡片可读性，底部压暗湖水高亮反光。
+   ============================================================ */
 [data-theme="dark"] #web_bg {
   background-color: #0c1428;
-  background-image: linear-gradient(180deg, #0c1428 0%, #16233b 58%, #122c36 100%);
+  background-image:
+    linear-gradient(180deg,
+      rgba(9, 13, 26, 0.18) 0%,
+      rgba(9, 13, 26, 0.38) 45%,
+      rgba(8, 12, 24, 0.62) 78%,
+      rgba(7, 11, 22, 0.78) 100%),
+    url("https://img.reisen7.icu/bg/reisen-night-1920.webp"),
+    linear-gradient(180deg, #0c1428 0%, #16233b 58%, #122c36 100%);
+  background-repeat: no-repeat;
+  background-size: cover, cover, cover;
+  background-position: center center, 58% 28%, center center;
+}
+
+@media screen and (max-width: 768px) {
+  [data-theme="dark"] #web_bg {
+    background-image:
+      linear-gradient(180deg,
+        rgba(9, 13, 26, 0.18) 0%,
+        rgba(9, 13, 26, 0.40) 45%,
+        rgba(8, 12, 24, 0.64) 78%,
+        rgba(7, 11, 22, 0.80) 100%),
+      url("https://img.reisen7.icu/bg/reisen-night-1080.webp"),
+      linear-gradient(180deg, #0c1428 0%, #16233b 58%, #122c36 100%);
+    background-position: center center, 60% 22%, center center;
+  }
 }
 
 [data-theme="dark"] #web_bg::before {
-  background-color: rgba(6, 10, 20, 0.22) !important;
+  background-color: rgba(6, 10, 20, 0) !important;
 }
