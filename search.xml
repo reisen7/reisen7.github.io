@@ -8,7 +8,7 @@
       <link href="/2026/12/08/%E8%B0%A2%E8%B0%A2%E4%BD%A0%E9%BA%BB%E6%9E%9D%E5%87%86/"/>
       <url>/2026/12/08/%E8%B0%A2%E8%B0%A2%E4%BD%A0%E9%BA%BB%E6%9E%9D%E5%87%86/</url>
       
-        <content type="html"><![CDATA[<p><img src="https://img.reisen7.icu/posts/angel-beats-end.webp" alt="Angel Beats! 结尾，心跳归于平静"></p>        <div id="aplayer-EsPcKzYt" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">            <pre class="aplayer-lrc-content"></pre>        </div>        <script>          var ap = new APlayer({            element: document.getElementById("aplayer-EsPcKzYt"),            narrow: false,            autoplay: false,            showlrc: false,            music: {              title: "My Soul, Your Beats!",              author: "Lia",              url: "https://img.reisen7.icu/music/my-soul-your-beats.mp3",              pic: "https://img.reisen7.icu/music/my-soul-your-beats-cover.jpg",              lrc: ""            }          });          window.aplayers || (window.aplayers = []);          window.aplayers.push(ap);        </script><p>今天，Key 官方发布了讣告：麻枝准因咽喉癌，于 2026 年 11 月 28 日与世长辞，享年 52 岁。</p><p>我第一次认识他笔下的世界，是通过《Angel Beats!》里的立华奏——后来我最早的 QQ 机器人，用的就是她的名字。</p><p>奏在那个世界等了那么久，只为了当面说一声「谢谢」。</p><p>麻枝准选择放弃积极治疗，把最后的时间留给了创作。就像他笔下那些带着遗憾离开、却依然笑着道别的角色一样。</p><p><strong>即使人生充满遗憾，活着本身依然值得感谢。</strong></p><p>谢谢你，麻枝准。</p><p>愿你在死后世界也能实现自己的愿望。</p><p>RIP</p>]]></content>
+        <content type="html"><![CDATA[<p><img src="https://img.reisen7.icu/posts/angel-beats-end.webp" alt="Angel Beats! 结尾，心跳归于平静"></p><div id="msyb-player" class="aplayer" style="margin-bottom: 20px;"></div><script>(function () {  function initMsybPlayer() {    var el = document.getElementById('msyb-player');    if (!el) return;    if (typeof APlayer === 'undefined') {      return setTimeout(initMsybPlayer, 120);    }    if (el.dataset.inited) return;    el.dataset.inited = '1';    new APlayer({      container: el,      autoplay: false,      theme: '#ff8a80',      volume: 0.5,      audio: [{        name: 'My Soul, Your Beats!',        artist: 'Lia',        url: 'https://img.reisen7.icu/music/my-soul-your-beats.mp3',        cover: 'https://img.reisen7.icu/music/my-soul-your-beats-cover.jpg'      }]    });  }  initMsybPlayer();  document.addEventListener('pjax:complete', initMsybPlayer);})();</script><p>今天，Key 官方发布了讣告：麻枝准因咽喉癌，于 2026 年 11 月 28 日与世长辞，享年 52 岁。</p><p>我第一次认识他笔下的世界，是通过《Angel Beats!》里的立华奏——后来我最早的 QQ 机器人，用的就是她的名字。</p><p>奏在那个世界等了那么久，只为了当面说一声「谢谢」。</p><p>麻枝准选择放弃积极治疗，把最后的时间留给了创作。就像他笔下那些带着遗憾离开、却依然笑着道别的角色一样。</p><p><strong>即使人生充满遗憾，活着本身依然值得感谢。</strong></p><p>谢谢你，麻枝准。</p><p>愿你在死后世界也能实现自己的愿望。</p><p>RIP</p>]]></content>
       
       
       <categories>
@@ -1517,6 +1517,31 @@
     
     
     <entry>
+      <title>layui动态添加option</title>
+      <link href="/2024/04/23/layui%E5%8A%A8%E6%80%81%E6%B7%BB%E5%8A%A0option/"/>
+      <url>/2024/04/23/layui%E5%8A%A8%E6%80%81%E6%B7%BB%E5%8A%A0option/</url>
+      
+        <content type="html"><![CDATA[<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 先获取select</span></span><br><span class="line"><span class="keyword">var</span> select = $(<span class="string">&quot;#serverId&quot;</span>)</span><br><span class="line"><span class="comment">// 这个是一个默认的option</span></span><br><span class="line">select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(<span class="string">&quot;请选择&quot;</span>,<span class="string">&quot;&quot;</span>))</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; data.<span class="property">length</span>; i++) &#123;</span><br><span class="line">  select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(data[i].<span class="property">tags</span>,data[i].<span class="property">id</span>))</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">var</span> curServer = <span class="variable language_">window</span>.<span class="property">localStorage</span>.<span class="title function_">getItem</span>(<span class="string">&quot;curServer&quot;</span>);</span><br><span class="line"><span class="keyword">if</span> (curServer != <span class="string">&quot;&quot;</span>)&#123;</span><br><span class="line">  select.<span class="title function_">val</span>(curServer);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 最后一定重新渲染</span></span><br><span class="line">form.<span class="title function_">render</span>();</span><br></pre></td></tr></table></figure><hr><p>重新渲染的表格，可能会出现白底白字导致看不清</p><p><img src="/img/posts/515ddeb73705758bcaf5a995379c5034.png"></p><p>这块只能在外层的div块中添加<code>style=&quot;color: #0C0C0C&quot;</code>手动渲染</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 代码 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> Layui </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>my.cnf 配置优化</title>
       <link href="/2024/04/23/my.cnf%20%E9%85%8D%E7%BD%AE%E4%BC%98%E5%8C%96/"/>
       <url>/2024/04/23/my.cnf%20%E9%85%8D%E7%BD%AE%E4%BC%98%E5%8C%96/</url>
@@ -1559,31 +1584,6 @@
         <tags>
             
             <tag> Python </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>layui动态添加option</title>
-      <link href="/2024/04/23/layui%E5%8A%A8%E6%80%81%E6%B7%BB%E5%8A%A0option/"/>
-      <url>/2024/04/23/layui%E5%8A%A8%E6%80%81%E6%B7%BB%E5%8A%A0option/</url>
-      
-        <content type="html"><![CDATA[<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 先获取select</span></span><br><span class="line"><span class="keyword">var</span> select = $(<span class="string">&quot;#serverId&quot;</span>)</span><br><span class="line"><span class="comment">// 这个是一个默认的option</span></span><br><span class="line">select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(<span class="string">&quot;请选择&quot;</span>,<span class="string">&quot;&quot;</span>))</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; data.<span class="property">length</span>; i++) &#123;</span><br><span class="line">  select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(data[i].<span class="property">tags</span>,data[i].<span class="property">id</span>))</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">var</span> curServer = <span class="variable language_">window</span>.<span class="property">localStorage</span>.<span class="title function_">getItem</span>(<span class="string">&quot;curServer&quot;</span>);</span><br><span class="line"><span class="keyword">if</span> (curServer != <span class="string">&quot;&quot;</span>)&#123;</span><br><span class="line">  select.<span class="title function_">val</span>(curServer);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 最后一定重新渲染</span></span><br><span class="line">form.<span class="title function_">render</span>();</span><br></pre></td></tr></table></figure><hr><p>重新渲染的表格，可能会出现白底白字导致看不清</p><p><img src="/img/posts/515ddeb73705758bcaf5a995379c5034.png"></p><p>这块只能在外层的div块中添加<code>style=&quot;color: #0C0C0C&quot;</code>手动渲染</p>]]></content>
-      
-      
-      <categories>
-          
-          <category> 代码 </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> Layui </tag>
             
         </tags>
       
