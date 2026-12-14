@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>Doris索引小总结 | 铃仙小屋</title><meta name="author" content="月华白昼"><meta name="copyright" content="月华白昼"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="在Doris中，添加索引是提升查询性能的重要手段。Doris支持两种类型的索引：内置智能索引和用户创建的二级索引。以下是关于如何在Doris中添加索引的详细步骤和注意事项： 内置智能索引 前缀索引： 基于排序键以有序的方式存储数据，为每1024行数据创建一个前缀索引。 索引中的键是当前1024行组的第一行中已排序列的值。 查询时，通过前缀索引可以快速定位到相关的1024行组，并从那里开始扫描。 特">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Doris索引小总结">
-<meta property="og:url" content="https://reisen7.icu/posts/a2551352/index.html">
+<meta property="og:url" content="https://blog.reisen7.icu/posts/a2551352/index.html">
 <meta property="og:site_name" content="铃仙小屋">
 <meta property="og:description" content="在Doris中，添加索引是提升查询性能的重要手段。Doris支持两种类型的索引：内置智能索引和用户创建的二级索引。以下是关于如何在Doris中添加索引的详细步骤和注意事项： 内置智能索引 前缀索引： 基于排序键以有序的方式存储数据，为每1024行数据创建一个前缀索引。 索引中的键是当前1024行组的第一行中已排序列的值。 查询时，通过前缀索引可以快速定位到相关的1024行组，并从那里开始扫描。 特">
 <meta property="og:locale" content="zh_CN">
@@ -11,7 +11,7 @@
 <meta property="article:author" content="月华白昼">
 <meta property="article:tag" content="Doris">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://img.reisen7.icu/covers/cover-j.webp"><link rel="shortcut icon" href="/img/amber.png"><link rel="canonical" href="https://reisen7.icu/posts/a2551352/index.html"><link rel="preconnect" href="//registry.npmmirror.com" crossorigin=""/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://registry.npmmirror.com/@fortawesome/fontawesome-free/6.3.0/files/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://registry.npmmirror.com/@fancyapps/ui/4.0.31/files/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+<meta name="twitter:image" content="https://img.reisen7.icu/covers/cover-j.webp"><link rel="shortcut icon" href="/img/amber.png"><link rel="canonical" href="https://blog.reisen7.icu/posts/a2551352/index.html"><link rel="preconnect" href="//registry.npmmirror.com" crossorigin=""/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://registry.npmmirror.com/@fortawesome/fontawesome-free/6.3.0/files/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://registry.npmmirror.com/@fancyapps/ui/4.0.31/files/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
   root: '/',
   algolia: undefined,
   localSearch: {"path":"/search.xml","preload":false,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},

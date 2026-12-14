@@ -1546,31 +1546,6 @@
     
     
     <entry>
-      <title>layui动态添加option</title>
-      <link href="/posts/97adc8e0/"/>
-      <url>/posts/97adc8e0/</url>
-      
-        <content type="html"><![CDATA[<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 先获取select</span></span><br><span class="line"><span class="keyword">var</span> select = $(<span class="string">&quot;#serverId&quot;</span>)</span><br><span class="line"><span class="comment">// 这个是一个默认的option</span></span><br><span class="line">select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(<span class="string">&quot;请选择&quot;</span>,<span class="string">&quot;&quot;</span>))</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; data.<span class="property">length</span>; i++) &#123;</span><br><span class="line">  select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(data[i].<span class="property">tags</span>,data[i].<span class="property">id</span>))</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">var</span> curServer = <span class="variable language_">window</span>.<span class="property">localStorage</span>.<span class="title function_">getItem</span>(<span class="string">&quot;curServer&quot;</span>);</span><br><span class="line"><span class="keyword">if</span> (curServer != <span class="string">&quot;&quot;</span>)&#123;</span><br><span class="line">  select.<span class="title function_">val</span>(curServer);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 最后一定重新渲染</span></span><br><span class="line">form.<span class="title function_">render</span>();</span><br></pre></td></tr></table></figure><hr><p>重新渲染的表格，可能会出现白底白字导致看不清</p><p><img src="/img/posts/515ddeb73705758bcaf5a995379c5034.png"></p><p>这块只能在外层的div块中添加<code>style=&quot;color: #0C0C0C&quot;</code>手动渲染</p>]]></content>
-      
-      
-      <categories>
-          
-          <category> 代码 </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> Layui </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>my.cnf 配置优化</title>
       <link href="/posts/65c24de9/"/>
       <url>/posts/65c24de9/</url>
@@ -1588,6 +1563,31 @@
         <tags>
             
             <tag> MySQL </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>layui动态添加option</title>
+      <link href="/posts/97adc8e0/"/>
+      <url>/posts/97adc8e0/</url>
+      
+        <content type="html"><![CDATA[<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 先获取select</span></span><br><span class="line"><span class="keyword">var</span> select = $(<span class="string">&quot;#serverId&quot;</span>)</span><br><span class="line"><span class="comment">// 这个是一个默认的option</span></span><br><span class="line">select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(<span class="string">&quot;请选择&quot;</span>,<span class="string">&quot;&quot;</span>))</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; data.<span class="property">length</span>; i++) &#123;</span><br><span class="line">  select.<span class="title function_">append</span>(<span class="keyword">new</span> <span class="title class_">Option</span>(data[i].<span class="property">tags</span>,data[i].<span class="property">id</span>))</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">var</span> curServer = <span class="variable language_">window</span>.<span class="property">localStorage</span>.<span class="title function_">getItem</span>(<span class="string">&quot;curServer&quot;</span>);</span><br><span class="line"><span class="keyword">if</span> (curServer != <span class="string">&quot;&quot;</span>)&#123;</span><br><span class="line">  select.<span class="title function_">val</span>(curServer);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 最后一定重新渲染</span></span><br><span class="line">form.<span class="title function_">render</span>();</span><br></pre></td></tr></table></figure><hr><p>重新渲染的表格，可能会出现白底白字导致看不清</p><p><img src="/img/posts/515ddeb73705758bcaf5a995379c5034.png"></p><p>这块只能在外层的div块中添加<code>style=&quot;color: #0C0C0C&quot;</code>手动渲染</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 代码 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> Layui </tag>
             
         </tags>
       

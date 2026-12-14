@@ -1,4 +1,4 @@
-# 铃仙小屋 https://reisen7.icu
+# 铃仙小屋 https://blog.reisen7.icu
 # robots.txt
 
 User-agent: *
@@ -7,5 +7,5 @@ Allow: /
 Disallow: /search.xml
 
 # 站点地图（百度专用 sitemap 与标准 sitemap 内容一致，只是提交入口不同）
-Sitemap: https://reisen7.icu/sitemap.xml
-Sitemap: https://reisen7.icu/baidusitemap.xml
+Sitemap: https://blog.reisen7.icu/sitemap.xml
+Sitemap: https://blog.reisen7.icu/baidusitemap.xml
